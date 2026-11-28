@@ -5,8 +5,13 @@
 // `verdict` is our editorial call on the best offer; `note` is the one-line evidence.
 
 export const CHECKED_LABEL = 'Checked 28 Nov 2026, ~16:00 WIB';
+export const CHECKED_LABEL_LATE = 'Checked 28 Nov 2026, ~21:45 WIB';
 
-const C = '2026-11-28 ~16:00 WIB'; // checked date/time stamped on every offer
+const C = '2026-11-28 ~16:00 WIB'; // checked stamp on the original offers
+const C2 = '2026-11-28 ~21:45 WIB'; // checked stamp on the offers added later that evening
+
+// Maps each offer's `checked` stamp to the label the card prints next to its source.
+export const CHECKED_LABELS = { [C]: CHECKED_LABEL, [C2]: CHECKED_LABEL_LATE };
 
 export const CATEGORIES = ['Fashion & Sneakers', 'Tech & Audio', 'Home & Kitchen', 'Gaming', 'Beauty'];
 
@@ -111,6 +116,31 @@ export const PRODUCTS = [
     ],
   },
   {
+    id: 'amazon-kindle-paperwhite-2024-16gb',
+    name: 'Amazon Kindle Paperwhite (2024) 16GB',
+    category: 'Tech & Audio',
+    usual: 199.99,
+    verdict: 'DEAD HEAT',
+    note: "Three stores, one price: $129.99 everywhere. A real $70 cut — though last Black Friday's low was $124.99, so good, not a record.",
+    offers: [
+      { store: 'Amazon', price: 129.99, source: 'The Verge', checked: C2, link: 'https://www.amazon.com/dp/B0CFPJYX7P' },
+      { store: 'Best Buy', price: 129.99, source: 'The Verge', checked: C2, link: 'https://www.bestbuy.com/product/amazon-kindle-paperwhite-16-gb-2024-black/J39HW6QL86' },
+      { store: 'Target', price: 129.99, source: 'The Verge', checked: C2, link: 'https://www.target.com/p/amazon-kindle-paperwhite-2024/-/A-94165655' },
+    ],
+  },
+  {
+    id: 'amazon-echo-dot-5th-gen',
+    name: 'Amazon Echo Dot (5th Gen)',
+    category: 'Tech & Audio',
+    usual: 79.99,
+    verdict: 'DEAD HEAT',
+    note: "The '44% off' is measured against a list price raised to $79.99 — the Dot launched at $49.99 in 2022. $44.99 is a fair street price, not the steal the banner claims.",
+    offers: [
+      { store: 'Amazon', price: 44.99, source: 'Gizmodo', checked: C2, link: 'https://www.amazon.com/s?k=echo+dot+5th+gen' },
+      { store: 'Best Buy', price: 44.99, source: 'Best Buy', checked: C2, link: 'https://www.bestbuy.com/site/searchpage.jsp?st=echo+dot+5th+gen' },
+    ],
+  },
+  {
     id: 'kitchenaid-artisan-5qt',
     name: 'KitchenAid Artisan Series 5-Quart Tilt-Head Stand Mixer',
     category: 'Home & Kitchen',
@@ -171,6 +201,19 @@ export const PRODUCTS = [
       { store: 'Amazon', price: 169.00, source: '9to5Toys / FullCleared', checked: C, link: 'https://www.amazon.com/s?k=dualsense+edge' },
       { store: 'Best Buy', price: 169.00, source: 'FullCleared store list', checked: C, link: 'https://www.bestbuy.com/site/searchpage.jsp?st=dualsense+edge' },
       { store: 'Walmart', price: 169.00, source: 'FullCleared store list', checked: C, link: 'https://www.walmart.com/search?q=dualsense+edge' },
+    ],
+  },
+  {
+    id: 'meta-quest-3s-128gb',
+    name: 'Meta Quest 3S 128GB',
+    category: 'Gaming',
+    usual: 349.99,
+    verdict: 'DEAD HEAT',
+    note: "Meta's own store wins by one cent. Every rival matched Meta's Black Friday price within 50 cents — but last year's best was $250, so this is a price-matched plateau, not a price war.",
+    offers: [
+      { store: 'Meta', price: 296.99, source: 'VR.org', checked: C2, link: 'https://www.meta.com/quest/quest-3s/' },
+      { store: 'Walmart', price: 297.00, source: 'VR.org', checked: C2, link: 'https://www.walmart.com/search?q=meta+quest+3s+128gb' },
+      { store: 'Best Buy', price: 297.49, source: 'VR.org', checked: C2, link: 'https://www.bestbuy.com/site/searchpage.jsp?st=meta+quest+3s+128gb' },
     ],
   },
   {

@@ -20,6 +20,7 @@ export const STORES = {
   'Sephora':           { bg: '#f5f0eb', ink: '#cf102d' },
   'Dyson':             { bg: '#3f3f46', ink: '#ffffff' },
   "Macy's":            { bg: '#ffffff', ink: '#e21a23' },
+  'Meta':              { bg: '#0082fb', ink: '#ffffff' },
 };
 
 // Every store that appears in the deal data, in a stable order for the filter bar.

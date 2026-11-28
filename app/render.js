@@ -1,7 +1,7 @@
 // Rendering for Store Showdown: hero matchup, filter bar, versus cards,
 // category winners and footer. Builds HTML strings; main.js wires the events.
 
-import { PRODUCTS, CATEGORIES, CHECKED_LABEL, SHOWDOWN_OF_THE_DAY_ID } from './data.js';
+import { PRODUCTS, CATEGORIES, CHECKED_LABEL, CHECKED_LABELS, SHOWDOWN_OF_THE_DAY_ID } from './data.js';
 import { STORE_NAMES, storeStyle } from './stores.js';
 import { cheapestOffer, priciestOffer, discountPct, bestDiscountPct, storeGap, categoryWinners, money } from './filters.js';
 
@@ -30,7 +30,7 @@ function offerRow(product, offer) {
     </div>
     <div class="offer-meta">
       <a class="offer-link" href="${esc(offer.link)}" target="_blank" rel="noopener">View at ${esc(offer.store)} →</a>
-      <span class="offer-source">Source: ${esc(offer.source)} · ${CHECKED_LABEL}</span>
+      <span class="offer-source">Source: ${esc(offer.source)} · ${CHECKED_LABELS[offer.checked] ?? CHECKED_LABEL}</span>
       ${offer.note ? `<span class="offer-note">${esc(offer.note)}</span>` : ''}
     </div>
   </li>`;
@@ -132,11 +132,11 @@ export function homeHtml(state, visible) {
   return `
   ${heroHtml()}
   ${filterBarHtml(state)}
-  ${winnersHtml()}
   <section class="grid" id="grid">
     ${visible.length ? visible.map(productCard).join('') : '<p class="empty">No showdowns match those filters — loosen a pill or two and the fight is back on.</p>'}
   </section>
-  <p class="count">${visible.length} of ${PRODUCTS.length} showdowns shown</p>`;
+  <p class="count">${visible.length} of ${PRODUCTS.length} showdowns shown</p>
+  ${winnersHtml()}`;
 }
 
 export function winnersPageHtml() {
